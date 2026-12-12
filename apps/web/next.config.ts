@@ -4,7 +4,8 @@ import { withEve } from "eve/next";
 const nextConfig: NextConfig = {
     allowedDevOrigins: ['local-origin.dev',
         '*.local-origin.dev',
-        '**.tunnel.example.com',]
+        '**.tunnel.example.com',
+        '*.ngrok-free.dev',]
 };
 
 export default withEve(nextConfig, { eveRoot: "" });
