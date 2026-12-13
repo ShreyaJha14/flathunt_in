@@ -19,6 +19,7 @@ import urllib.request
 from pathlib import Path
 
 SLACK_PATH = "/eve/v1/slack"
+DISCORD_PATH = "eve/v1/discord"
 NGROK_API = "http://127.0.0.1:4040/api/tunnels"  
 
 
@@ -114,8 +115,10 @@ def main() -> int:
 
     try:
         print(f"\nngrok tunnel up: {public}\n")
-        print("Paste this URL into Slack (app settings -> Event Subscriptions AND Interactivity & Shortcuts):")
+        print("Paste this URL into Slack")
         print(f"  {public}{SLACK_PATH}\n")
+        print("For discord : ")
+        print(f"  {public}{DISCORD_PATH}\n")
 
         secret = os.environ.get("SLACK_SIGNING_SECRET") or load_env_local().get("SLACK_SIGNING_SECRET")
         if not secret:
